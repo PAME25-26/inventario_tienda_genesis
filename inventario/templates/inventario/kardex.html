@@ -1,0 +1,75 @@
+{% extends "inventario/base.html" %}
+{% block title %}Kardex{% endblock %}
+{% block content %}
+
+<h2 class="mb-3">📋 Kardex / Movimientos</h2>
+
+<form method="get" class="row g-2 mb-3">
+  <div class="col-md-4">
+    <select name="producto" class="form-select">
+      <option value="">Todos los productos</option>
+      {% for p in productos %}
+        <option value="{{ p.id }}" {% if producto_id == p.id|stringformat:"s" %}selected{% endif %}>
+          {{ p.nombre }}
+        </option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div class="col-md-3">
+    <select name="tipo" class="form-select">
+      <option value="">Todos</option>
+      <option value="ENTRADA" {% if tipo == "ENTRADA" %}selected{% endif %}>Entradas</option>
+      <option value="SALIDA" {% if tipo == "SALIDA" %}selected{% endif %}>Salidas</option>
+    </select>
+  </div>
+
+  <div class="col-md-2 d-grid">
+    <button class="btn btn-primary">Filtrar</button>
+  </div>
+
+  <div class="col-md-3 d-grid">
+    <a href="{% url 'kardex' %}" class="btn btn-outline-secondary">Limpiar</a>
+  </div>
+</form>
+
+<table class="table table-bordered table-striped">
+  <thead class="table-dark text-center">
+    <tr>
+      <th>Fecha</th>
+      <th>Tipo</th>
+      <th>Producto</th>
+      <th>Cantidad</th>
+      <th>Motivo</th>
+      <th>Usuario</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for m in movimientos %}
+    <tr class="{% if m.tipo == 'SALIDA' %}table-danger{% else %}table-success{% endif %}">
+      <td>{{ m.fecha|date:"d/m/Y H:i" }}</td>
+      <td class="text-center">
+        {% if m.tipo == "ENTRADA" %}
+          <span class="badge bg-success">ENTRADA</span>
+        {% else %}
+          <span class="badge bg-danger">SALIDA</span>
+        {% endif %}
+      </td>
+      <td>{{ m.producto.nombre }}</td>
+      <td class="text-center">{{ m.cantidad }}</td>
+      <td>{{ m.motivo }}</td>
+      <td class="text-center">{% if m.usuario %}{{ m.usuario.username }}{% else %}-{% endif %}</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="6" class="text-center text-muted">No hay movimientos aún</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<div class="d-flex gap-2">
+  <a href="{% url 'entrada_producto' %}" class="btn btn-success">📥 Nueva Entrada</a>
+  <a href="{% url 'salida_producto' %}" class="btn btn-danger">📤 Nueva Salida</a>
+  <a href="{% url 'lista_productos' %}" class="btn btn-secondary">Volver</a>
+</div>
+
+{% endblock %}

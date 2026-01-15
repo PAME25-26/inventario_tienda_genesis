@@ -1,0 +1,44 @@
+{% extends "inventario/base.html" %}
+
+{% block title %}Eliminar Producto{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+  <div class="col-md-6">
+
+    <div class="card shadow border-danger">
+      <div class="card-header bg-danger text-white text-center">
+        <h4 class="mb-0">🗑️ Confirmar eliminación</h4>
+      </div>
+
+      <div class="card-body text-center">
+        <p class="fs-5">
+          ¿Está seguro de eliminar el producto:
+        </p>
+
+        <p class="fw-bold text-danger">
+          "{{ producto.nombre }}"
+        </p>
+
+        <p class="text-muted">
+          Esta acción no se puede deshacer.
+        </p>
+
+        <form method="post" class="d-flex justify-content-center gap-3 mt-4">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-danger">
+            Sí, eliminar
+          </button>
+
+          <a href="{% url 'lista_productos' %}" class="btn btn-secondary">
+            Cancelar
+          </a>
+        </form>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}

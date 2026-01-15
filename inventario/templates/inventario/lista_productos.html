@@ -1,0 +1,121 @@
+{% extends "inventario/base.html" %}
+
+{% block title %}Inventario{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">📦 Inventario de Productos</h2>
+
+<!-- ========================= -->
+<!-- BUSCADOR Y FILTROS -->
+<!-- ========================= -->
+<form method="get" class="row g-3 mb-4">
+
+    <!-- Buscar por nombre -->
+    <div class="col-md-4">
+        <input
+            type="text"
+            name="buscar"
+            class="form-control"
+            placeholder="🔍 Buscar por nombre"
+            value="{{ request.GET.buscar }}"
+        >
+    </div>
+
+    <!-- Filtrar por categoría -->
+    <div class="col-md-3">
+        <select name="categoria" class="form-select">
+            <option value="">📂 Todas las categorías</option>
+            {% for cat in categorias %}
+                <option value="{{ cat }}"
+                    {% if request.GET.categoria == cat %}selected{% endif %}
+                >
+                    {{ cat }}
+                </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <!-- Stock bajo -->
+    <div class="col-md-3 d-flex align-items-center">
+        <div class="form-check">
+            <input
+                class="form-check-input"
+                type="checkbox"
+                name="stock_bajo"
+                value="1"
+                id="stockBajo"
+                {% if request.GET.stock_bajo %}checked{% endif %}
+            >
+            <label class="form-check-label" for="stockBajo">
+                ⚠️ Solo stock bajo
+            </label>
+        </div>
+    </div>
+
+    <!-- Botón -->
+    <div class="col-md-2">
+        <button type="submit" class="btn btn-primary w-100">
+            Filtrar
+        </button>
+    </div>
+
+</form>
+
+<!-- BOTÓN AGREGAR -->
+<a href="{% url 'crear_producto' %}" class="btn btn-success mb-3">
+    ➕ Agregar producto
+</a>
+
+<!-- ========================= -->
+<!-- TABLA DE PRODUCTOS -->
+<!-- ========================= -->
+<table class="table table-bordered table-striped align-middle">
+    <thead class="table-primary text-center">
+        <tr>
+            <th>Nombre</th>
+            <th>Categoría</th>
+            <th>Precio ($)</th>
+            <th>Cantidad</th>
+            <th>Stock mínimo</th>
+            <th>Estado de stock</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for producto in productos %}
+        <tr class="{% if producto.stock_bajo %}table-danger{% endif %}">
+            <td>{{ producto.nombre }}</td>
+            <td>{{ producto.categoria }}</td>
+            <td>${{ producto.precio }}</td>
+            <td class="text-center">{{ producto.cantidad }}</td>
+            <td class="text-center">{{ producto.stock_minimo }}</td>
+
+            <!-- INDICADOR DE STOCK -->
+            <td class="text-center">
+                {% if producto.stock_bajo %}
+                    <span class="badge bg-danger">⚠️ Bajo</span>
+                {% else %}
+                    <span class="badge bg-success">✔ Suficiente</span>
+                {% endif %}
+            </td>
+
+            <td class="text-center">
+                <a href="{% url 'editar_producto' producto.id %}" class="btn btn-warning btn-sm">
+                    ✏️ Editar
+                </a>
+                <a href="{% url 'eliminar_producto' producto.id %}" class="btn btn-danger btn-sm">
+                    🗑️ Eliminar
+                </a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="7" class="text-center text-muted">
+                No hay productos registrados
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

@@ -1,0 +1,144 @@
+{% extends "inventario/base.html" %}
+{% load static %}
+
+{% block title %}Reportes{% endblock %}
+
+{% block content %}
+
+<!-- ========================= -->
+<!-- ENCABEZADO CON LOGO -->
+<!-- ========================= -->
+<div class="d-flex align-items-center justify-content-between mb-4">
+
+    <div class="d-flex align-items-center gap-3">
+        <img src="{% static 'inventario/logo_tienda_genesis.png' %}"
+             alt="Tienda Génesis"
+             style="height: 60px;">
+        <h2 class="mb-0">📈 Reporte General de Inventario</h2>
+    </div>
+
+    <!-- BOTÓN PDF -->
+    <a href="{% url 'reportes_pdf' %}"
+       target="_blank"
+       class="btn btn-danger">
+        📄 Generar PDF
+    </a>
+</div>
+
+<p class="text-muted">
+    Este reporte muestra un resumen general del estado del inventario,
+    productos críticos y distribución por categorías.
+</p>
+
+<!-- ========================= -->
+<!-- RESUMEN GENERAL -->
+<!-- ========================= -->
+<div class="row mb-4">
+
+    <div class="col-md-3 mb-3">
+        <div class="card text-center shadow border-primary">
+            <div class="card-body">
+                <h6>Total de Productos</h6>
+                <h3 class="fw-bold">{{ total_productos }}</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card text-center shadow border-success">
+            <div class="card-body">
+                <h6>Productos Activos</h6>
+                <h3 class="fw-bold text-success">{{ productos_activos }}</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card text-center shadow border-secondary">
+            <div class="card-body">
+                <h6>Productos Inactivos</h6>
+                <h3 class="fw-bold text-muted">{{ productos_inactivos }}</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card text-center shadow border-danger">
+            <div class="card-body">
+                <h6>Productos con Stock Bajo</h6>
+                <h3 class="fw-bold text-danger">{{ total_stock_bajo }}</h3>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<hr>
+
+<!-- ========================= -->
+<!-- PRODUCTOS CON STOCK BAJO -->
+<!-- ========================= -->
+<h4 class="mt-4">⚠️ Productos en Nivel Crítico</h4>
+
+<table class="table table-bordered table-striped mt-2">
+    <thead class="table-danger text-center">
+        <tr>
+            <th>Nombre</th>
+            <th>Categoría</th>
+            <th>Cantidad</th>
+            <th>Stock mínimo</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for p in productos_stock_bajo %}
+        <tr>
+            <td>{{ p.nombre }}</td>
+            <td>{{ p.categoria }}</td>
+            <td class="text-center">{{ p.cantidad }}</td>
+            <td class="text-center">{{ p.stock_minimo }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4" class="text-center text-muted">
+                No existen productos con stock bajo actualmente
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<hr>
+
+<!-- ========================= -->
+<!-- PRODUCTOS POR CATEGORÍA -->
+<!-- ========================= -->
+<h4 class="mt-4">📂 Distribución de Productos por Categoría</h4>
+
+<table class="table table-bordered table-hover mt-2">
+    <thead class="table-primary text-center">
+        <tr>
+            <th>Categoría</th>
+            <th>Total de Productos</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for cat in productos_por_categoria %}
+        <tr>
+            <td>{{ cat.categoria }}</td>
+            <td class="text-center">{{ cat.total }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="2" class="text-center text-muted">
+                No hay categorías registradas
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<a href="{% url 'dashboard' %}" class="btn btn-secondary mt-4">
+    ⬅️ Volver al Dashboard
+</a>
+
+{% endblock %}

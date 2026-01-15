@@ -1,0 +1,78 @@
+{% extends "inventario/base.html" %}
+{% block title %}Salida de productos{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-3">📤 Registrar Salida de Inventario</h2>
+
+<p class="text-muted">
+    Permite registrar la salida de productos por ventas, daños, vencimientos u otros motivos.
+</p>
+
+<!-- MENSAJES -->
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+      {{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+  {% endfor %}
+{% endif %}
+
+<form method="post" class="row g-3 shadow p-4 rounded bg-light">
+  {% csrf_token %}
+
+  <!-- PRODUCTO -->
+  <div class="col-md-6">
+    <label class="form-label fw-bold">Producto</label>
+    <select name="producto" class="form-select" required>
+      <option value="">Seleccione un producto...</option>
+      {% for p in productos %}
+        <option value="{{ p.id }}">
+            {{ p.nombre }} (Stock disponible: {{ p.cantidad }})
+        </option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <!-- CANTIDAD -->
+  <div class="col-md-3">
+    <label class="form-label fw-bold">Cantidad</label>
+    <input
+      type="number"
+      name="cantidad"
+      class="form-control"
+      min="1"
+      placeholder="Ej: 2"
+      required
+    >
+  </div>
+
+  <!-- MOTIVO -->
+  <div class="col-md-3">
+    <label class="form-label fw-bold">Motivo</label>
+    <input
+      type="text"
+      name="motivo"
+      class="form-control"
+      placeholder="Venta / Daño / Vencido"
+    >
+  </div>
+
+  <!-- BOTONES -->
+  <div class="col-12 d-flex gap-2 mt-3">
+    <button class="btn btn-danger">
+      💾 Guardar salida
+    </button>
+
+    <a class="btn btn-secondary" href="{% url 'dashboard' %}">
+      ⬅ Volver al panel
+    </a>
+
+    <a class="btn btn-outline-dark" href="{% url 'kardex' %}">
+      📑 Ver Kardex
+    </a>
+  </div>
+</form>
+
+{% endblock %}

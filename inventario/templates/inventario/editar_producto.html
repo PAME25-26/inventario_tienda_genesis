@@ -1,0 +1,114 @@
+{% extends "inventario/base.html" %}
+
+{% block title %}Editar Producto{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+
+        <div class="card shadow border-0">
+            <div class="card-header bg-warning text-dark text-center">
+                <h4 class="mb-0">✏️ Editar Producto</h4>
+            </div>
+
+            <div class="card-body">
+
+                <form method="post">
+                    {% csrf_token %}
+
+                    <!-- NOMBRE -->
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Nombre del producto</label>
+                        <input
+                            type="text"
+                            name="nombre"
+                            class="form-control"
+                            value="{{ producto.nombre }}"
+                            required
+                        >
+                    </div>
+
+                    <!-- CATEGORÍA -->
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Categoría</label>
+                        <select
+                            name="categoria"
+                            class="form-select"
+                            required
+                        >
+                            {% for c in categorias %}
+                                <option value="{{ c.id }}"
+                                    {% if producto.categoria.id == c.id %}selected{% endif %}
+                                >
+                                    {{ c.nombre }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                        <div class="form-text">
+                            Seleccione la categoría correspondiente al producto
+                        </div>
+                    </div>
+
+                    <!-- PRECIO -->
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Precio ($)</label>
+                        <input
+                            type="number"
+                            step="0.01"
+                            name="precio"
+                            class="form-control"
+                            value="{{ producto.precio }}"
+                            required
+                        >
+                    </div>
+
+                    <!-- CANTIDAD -->
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Cantidad en stock</label>
+                        <input
+                            type="number"
+                            name="cantidad"
+                            class="form-control"
+                            value="{{ producto.cantidad }}"
+                            min="0"
+                            required
+                        >
+                    </div>
+
+                    <!-- STOCK MÍNIMO -->
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Stock mínimo</label>
+                        <input
+                            type="number"
+                            name="stock_minimo"
+                            class="form-control"
+                            value="{{ producto.stock_minimo }}"
+                            min="0"
+                            required
+                        >
+                        <div class="form-text">
+                            Modificar el límite mínimo permitido para este producto
+                        </div>
+                    </div>
+
+                    <!-- BOTONES -->
+                    <div class="d-flex justify-content-between">
+                        <a href="{% url 'lista_productos' %}" class="btn btn-secondary">
+                            ⬅️ Cancelar
+                        </a>
+
+                        <button type="submit" class="btn btn-warning text-dark">
+                            💾 Actualizar Producto
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

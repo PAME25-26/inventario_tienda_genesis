@@ -1,0 +1,152 @@
+{% extends "inventario/base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-3">📊 Panel Principal – Tienda Génesis</h2>
+
+<p class="text-muted">
+    Sistema de gestión de inventario para el control de productos, entradas,
+    salidas, movimientos, kardex y reportes.
+</p>
+
+<!-- ========================= -->
+<!-- INDICADORES PRINCIPALES -->
+<!-- ========================= -->
+<div class="row mt-4">
+
+    <!-- TOTAL PRODUCTOS -->
+    <div class="col-md-4 mb-3">
+        <div class="card text-center shadow border-primary h-100">
+            <div class="card-body">
+                <h5 class="card-title">📦 Productos</h5>
+                <p class="fs-3 fw-bold">{{ total_productos }}</p>
+                <p class="text-muted">Registrados en el sistema</p>
+                <a href="{% url 'lista_productos' %}" class="btn btn-primary">
+                    Gestionar productos
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- STOCK BAJO -->
+    <div class="col-md-4 mb-3">
+        <div class="card text-center shadow border-danger h-100">
+            <div class="card-body">
+                <h5 class="card-title">⚠️ Stock Bajo</h5>
+                <p class="fs-3 fw-bold text-danger">
+                    {{ productos_stock_bajo }}
+                </p>
+                <p class="text-muted">Requieren reposición</p>
+                <a href="{% url 'lista_productos' %}?stock_bajo=1" class="btn btn-danger">
+                    Revisar stock
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- PRODUCTOS ACTIVOS -->
+    <div class="col-md-4 mb-3">
+        <div class="card text-center shadow border-success h-100">
+            <div class="card-body">
+                <h5 class="card-title">✅ Activos</h5>
+                <p class="fs-3 fw-bold text-success">
+                    {{ productos_activos }}
+                </p>
+                <p class="text-muted">Disponibles para venta</p>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<hr class="my-4">
+
+<!-- ========================= -->
+<!-- MÓDULOS DEL INVENTARIO -->
+<!-- ========================= -->
+<div class="row mt-3">
+
+    <!-- MOVIMIENTOS -->
+    <div class="col-md-3 mb-3">
+        <div class="card text-center shadow border-info h-100">
+            <div class="card-body d-flex flex-column">
+                <h5 class="card-title">🔄 Movimientos</h5>
+                <p class="card-text">
+                    Registro de ingresos y salidas de productos.
+                </p>
+                <a href="{% url 'movimiento' %}" class="btn btn-info mt-auto">
+                    Nuevo movimiento
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ENTRADAS -->
+    <div class="col-md-3 mb-3">
+        <div class="card text-center shadow border-success h-100">
+            <div class="card-body d-flex flex-column">
+                <h5 class="card-title">📥 Entradas</h5>
+                <p class="card-text">
+                    Registro de compras o reposición.
+                </p>
+                <a href="{% url 'entrada_producto' %}" class="btn btn-success mt-auto">
+                    Registrar entrada
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- SALIDAS -->
+    <div class="col-md-3 mb-3">
+        <div class="card text-center shadow border-warning h-100">
+            <div class="card-body d-flex flex-column">
+                <h5 class="card-title">📤 Salidas</h5>
+                <p class="card-text">
+                    Registro de ventas o egresos.
+                </p>
+                <a href="{% url 'salida_producto' %}" class="btn btn-warning mt-auto">
+                    Registrar salida
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- KARDEX -->
+    <div class="col-md-3 mb-3">
+        <div class="card text-center shadow border-secondary h-100">
+            <div class="card-body d-flex flex-column">
+                <h5 class="card-title">📑 Kardex</h5>
+                <p class="card-text">
+                    Historial de movimientos del inventario.
+                </p>
+                <a href="{% url 'kardex' %}" class="btn btn-secondary mt-auto">
+                    Ver kardex
+                </a>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- ========================= -->
+<!-- REPORTES -->
+<!-- ========================= -->
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card text-center shadow border-dark">
+            <div class="card-body">
+                <h5 class="card-title">📈 Reportes</h5>
+                <p class="card-text">
+                    Estadísticas, reportes y exportación a PDF.
+                </p>
+                <a href="{% url 'reportes' %}" class="btn btn-dark">
+                    Ver reportes
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
